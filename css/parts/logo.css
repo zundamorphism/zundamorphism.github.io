@@ -1,11 +1,1 @@
-@import"root.css";@import"font.css";header{position:sticky;inset:0 0 auto;block-size:100px;margin:0 auto 150px;background:#fff6;z-index:100;-webkit-user-select:none;-webkit-backdrop-filter:blur(20px)}.logo_1,.logo_2,.logo_3{position:absolute;inset:-20px 50px auto;margin-inline:auto;font:36px sfl;opacity:0}.logo_1{color:var(--accent-color);animation:logo_anime_1 .6s ease .3s forwards}.logo_2{color:var(--fg-color);animation:logo_anime_2 .6s ease .3s forwards}.logo_3{color:var(--fg-color);animation:logo_anime_3 .12s ease .78s forwards}@keyframes logo_anime_1{0%{opacity:0;translate:20px 0}80%{opacity:1;translate:-5px 0}to{opacity:1;translate:0 0}}@keyframes logo_anime_2{0%{opacity:0;translate:-20px 0}80%{opacity:1;translate:5px 0}to{opacity:1;translate:0 0}}@keyframes logo_anime_3{0%{opacity:0;scale:0 1}to{opacity:1;scale:1 1}}
-
-/* 更新履歴：「:」で揃え，折り返しは「:」の右（内容の先頭）に揃える．等幅フォント前提で 1文字 = 1ch */
-main .welcome p:nth-of-type(n+2){
-    padding-inline-start:29ch; /* "ver.1.0 beta 1 (07/10/2026): " の文字数 */
-    text-indent:-29ch;
-}
-/* 「beta n」がない行 */
-main .welcome p:nth-of-type(5){
-    text-indent:-22ch; /* "ver.3.0 (12/30/2026): " の文字数 */
-}
+@import "font.css";header{z-index:100;block-size:var(--header-size);backdrop-filter:blur(20px);-webkit-user-select:none;user-select:none;background:#fff6;margin-block-end:150px;position:sticky;inset-block-start:0;overflow-x:clip;container:header/inline-size;@media (width<700px){margin-block-end:36px}& a{cursor:default;text-decoration:none}}.logo_1,.logo_2,.logo_3{opacity:0;font-size:min(36px,6.6cqi);position:absolute;inset-block-start:calc(var(--header-size) - 48px - 2em);inset-inline:0}.logo_1{color:var(--accent-color);animation:.6s .3s forwards logo_anime_1}.logo_2{color:var(--fg-color);animation:.6s .3s forwards logo_anime_2}.logo_3{color:var(--fg-color);animation:.12s .78s forwards logo_anime_3}@keyframes logo_anime_1{0%{opacity:0;translate:20px}80%{opacity:1;translate:-5px}to{opacity:1;translate:0}}@keyframes logo_anime_2{0%{opacity:0;translate:-20px}80%{opacity:1;translate:5px}to{opacity:1;translate:0}}@keyframes logo_anime_3{0%{opacity:0;scale:0 1}to{opacity:1;scale:1}}

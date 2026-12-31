@@ -1,1 +1,1 @@
-@import"root.css";@import"font.css";#version{margin-block:40px;color:var(--gray-dark);font:17px var(--mono-font);text-align:center;text-indent:0}
+@import "font.css";#version{color:var(--gray-dark);font:17px var(--mono-font);text-align:center;margin-block:40px}

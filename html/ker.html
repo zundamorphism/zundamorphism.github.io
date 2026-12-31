@@ -5,6 +5,7 @@
 <head>
     <meta name="zundamorphism" content="kernel">
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ker page</title>
     <!-- MathJax：数式をクリックしたときのハイライトを OFF にする．MathJax 本体より前に置く -->
     <script>MathJax = { options: { menuOptions: { settings: { enrich: false } } } };</script>
@@ -14,7 +15,7 @@
 
 <body>
     <header>
-        <a href="../index.html">
+        <a href="../index.html" aria-label="Zundamorphism">
             <div class="logo_1">
                 \[
                     {\mathbb{Z}\textbf{unda}}{\textbf{m}\boldsymbol{\phi}}\phantom{\textbf{rphism}}\vphantom{\overrightarrow{\vphantom{Z}}}
@@ -33,110 +34,95 @@
         </a>
     </header>
     
-    <main>        
-        <h1 class="pdfs__ttl hidden">Ring Theory</h1>
-        <a href="../source/notebooks/ring_theory/exact.pdf" class="pdfs">
-            <div class="pdfs__container hidden">
-                <img class="pdfs__container__pic" src="../source/notebooks/ring_theory/exact.png" alt="zundamon" height="135px"/>
-                <div class="pdfs__container__ttl">
-                    <p>完全系列の入門から基礎まで</p>
-                </div>
-                <div class="pdfs__container__line hidden"></div>
-                <div class="pdfs__container__sum">
-                    <p>この資料では完全系列について解説しています．</p>
-                </div>
-            </div>
-        </a>
-        <a href="../source/notebooks/ring_theory/p-adic.pdf" class="pdfs">
-            <div class="pdfs__container hidden">
-                <img class="pdfs__container__pic" src="../source/notebooks/ring_theory/p-adic.png" alt="zundamon" height="135px"/>
-                <div class="pdfs__container__ttl">
-                    <p>p-進数の入門から基礎まで</p>
-                </div>
-                <div class="pdfs__container__line hidden"></div>
-                <div class="pdfs__container__sum">
-                    <p>この資料ではp-進数について解説しています．</p>
-                </div>
-            </div>
-        </a>
-        <a href="../source/notebooks/ring_theory/tensor.pdf" class="pdfs">
-            <div class="pdfs__container hidden">
-                <img class="pdfs__container__pic" src="../source/notebooks/ring_theory/tensor.png" alt="zundamon" height="135px"/>
-                <div class="pdfs__container__ttl">
-                    <p>テンソル積の入門から基礎まで</p>
-                </div>
-                <div class="pdfs__container__line hidden"></div>
-                <div class="pdfs__container__sum">
-                    <p>この資料ではテンソル積について解説しています．</p>
-                </div>
-            </div>
-        </a>
-        
-        <h1 class="pdfs__ttl hidden">Topology</h1>
-        <a href="../source/notebooks/topology/topology.pdf" class="pdfs">
-            <div class="pdfs__container hidden">
-                <img class="pdfs__container__pic" src="../source/notebooks/topology/topology.png" alt="zundamon" height="135px"/>
-                <div class="pdfs__container__ttl">
-                    <p>位相空間論の入門から基礎まで</p>
-                </div>
-                <div class="pdfs__container__line hidden"></div>
-                <div class="pdfs__container__sum">
-                    <p>この資料では位相空間論について解説しています．</p>
-                </div>
-            </div>
-        </a>
-
-        <h1 class="pdfs__ttl hidden">Field Theory</h1>
-        <a href="../source/notebooks/ring_theory/galois.pdf" class="pdfs">
-            <div class="pdfs__container hidden">
-                <img class="pdfs__container__pic" src="../source/notebooks/ring_theory/galois.png" alt="zundamon" height="135px"/>
-                <div class="pdfs__container__ttl">
-                    <p>ガロア理論の入門から基礎まで</p>
-                </div>
-                <div class="pdfs__container__line hidden"></div>
-                <div class="pdfs__container__sum">
-                    <p>この資料ではガロア理論について解説しています．</p>
-                </div>
-            </div>
-        </a>
-
-        <h1 class="pdfs__ttl hidden">Automorphism</h1>
-        <a href="../source/notebooks/automorphism/Automorphism.pdf" class="pdfs">
-            <div class="pdfs__container hidden">
-                <img class="pdfs__container__pic" src="../source/notebooks/automorphism/aut.png" alt="aut" height="135px"/>
-                <div class="pdfs__container__ttl">
-                    <p>Welcome To Zundamorphism</p>
-                </div>
-                <div class="pdfs__container__line hidden"></div>
-                <div class="pdfs__container__sum">
-                    <p>About Zundamorphism.</p>
-                </div>
-            </div>
-        </a>
-
-        <h1 class="pdfs__ttl hidden">Software</h1>
-        <a href="zmph-type.html" class="pdfs">
-            <div class="pdfs__container hidden">
-                <img class="pdfs__container__pic" src="../source/zmph-type/zmph-type.png" alt="zmph-type" height="135px"/>
-                <div class="pdfs__container__ttl">
-                    <p>Zmph-Type</p>
-                </div>
-                <div class="pdfs__container__line hidden"></div>
-                <div class="pdfs__container__sum">
-                    <p>Next-Gen LaTeX Editor.</p>
-                </div>
-            </div>
-        </a>
+    <main>
+        <section>
+            <h2 class="pdfs__ttl hidden">Set Theory</h2>
+            <a href="../source/notebooks/set_theory/eqrel.pdf" class="pdfs">
+                <article class="pdfs__container hidden">
+                    <img class="pdfs__container__pic" src="../source/notebooks/set_theory/eqrel.png" width="1920" height="1080" alt="">
+                    <h3 class="pdfs__container__ttl">同値関係の<wbr>入門から<wbr>基礎まで</h3>
+                    <div class="pdfs__container__line"></div>
+                    <p class="pdfs__container__sum">この資料では同値関係について解説しています．</p>
+                </article>
+            </a>
+        </section>
+        <section>
+            <h2 class="pdfs__ttl hidden">Topology</h2>
+            <a href="../source/notebooks/topology/topology.pdf" class="pdfs">
+                <article class="pdfs__container hidden">
+                    <img class="pdfs__container__pic" src="../source/notebooks/topology/topology.png" width="1920" height="1080" alt="">
+                    <h3 class="pdfs__container__ttl">位相空間論の<wbr>入門から<wbr>基礎まで</h3>
+                    <div class="pdfs__container__line"></div>
+                    <p class="pdfs__container__sum">この資料では位相空間論について解説しています．</p>
+                </article>
+            </a>
+        </section>
+        <section>
+            <h2 class="pdfs__ttl hidden">Ring Theory</h2>
+            <a href="../source/notebooks/ring_theory/exact.pdf" class="pdfs">
+                <article class="pdfs__container hidden">
+                    <img class="pdfs__container__pic" src="../source/notebooks/ring_theory/exact.png" width="1920" height="1080" alt="">
+                    <h3 class="pdfs__container__ttl">完全系列の<wbr>入門から<wbr>基礎まで</h3>
+                    <div class="pdfs__container__line"></div>
+                    <p class="pdfs__container__sum">この資料では完全系列について解説しています．</p>
+                </article>
+            </a>
+            <a href="../source/notebooks/ring_theory/p-adic.pdf" class="pdfs">
+                <article class="pdfs__container hidden">
+                    <img class="pdfs__container__pic" src="../source/notebooks/ring_theory/p-adic.png" width="1920" height="1080" alt="">
+                    <h3 class="pdfs__container__ttl">p-進数の<wbr>入門から<wbr>基礎まで</h3>
+                    <div class="pdfs__container__line"></div>
+                    <p class="pdfs__container__sum">この資料ではp-進数について解説しています．</p>
+                </article>
+            </a>
+            <a href="../source/notebooks/ring_theory/tensor.pdf" class="pdfs">
+                <article class="pdfs__container hidden">
+                    <img class="pdfs__container__pic" src="../source/notebooks/ring_theory/tensor.png" width="1920" height="1080" alt="">
+                    <h3 class="pdfs__container__ttl">テンソル積の<wbr>入門から<wbr>基礎まで</h3>
+                    <div class="pdfs__container__line"></div>
+                    <p class="pdfs__container__sum">この資料ではテンソル積について解説しています．</p>
+                </article>
+            </a>
+            <a href="../source/notebooks/ring_theory/dual_num.pdf" class="pdfs">
+                <article class="pdfs__container hidden">
+                    <img class="pdfs__container__pic" src="../source/notebooks/ring_theory/dual_num.png" width="1920" height="1080" alt="">
+                    <h3 class="pdfs__container__ttl">二重数の<wbr>入門から<wbr>基礎まで</h3>
+                    <div class="pdfs__container__line"></div>
+                    <p class="pdfs__container__sum">この資料では二重数について解説しています．</p>
+                </article>
+            </a>
+        </section>
+        <section>
+            <h2 class="pdfs__ttl hidden">Field Theory</h2>
+            <a href="../source/notebooks/field_theory/galois.pdf" class="pdfs">
+                <article class="pdfs__container hidden">
+                    <img class="pdfs__container__pic" src="../source/notebooks/field_theory/galois.png" width="1920" height="1080" alt="">
+                    <h3 class="pdfs__container__ttl">ガロア理論の<wbr>入門から<wbr>基礎まで</h3>
+                    <div class="pdfs__container__line"></div>
+                    <p class="pdfs__container__sum">この資料ではガロア理論について解説しています．</p>
+                </article>
+            </a>
+        </section>
+        <section>
+            <h2 class="pdfs__ttl hidden">Automorphism</h2>
+            <a href="../source/notebooks/automorphism/Automorphism.pdf" class="pdfs">
+                <article class="pdfs__container hidden">
+                    <img class="pdfs__container__pic" src="../source/notebooks/automorphism/aut.png" width="1920" height="1080" alt="">
+                    <h3 class="pdfs__container__ttl">Welcome To Zundamorphism</h3>
+                    <div class="pdfs__container__line"></div>
+                    <p class="pdfs__container__sum">About Zundamorphism.</p>
+                </article>
+            </a>
+        </section>
     </main>
     
     <footer>
         <div id="copyright">
-            <a href="log.html">Copyright &copy 2026 Zundamorphism All rights reserved.</a>
+            <a href="log.html">Copyright &copy; 2027 Zundamorphism All rights reserved.</a>
         </div>
     </footer>
+    
+    <script src="../js/ker.js"></script>
 </body>
-
-<script src="../js/copyright.js"></script>
-<script src="../js/ker.js"></script>
 
 </html>

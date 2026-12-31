@@ -5,6 +5,7 @@
 <head>
     <meta name="zundamorphism" content="log">
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>log page</title>
     <!-- MathJax：数式をクリックしたときのハイライトを OFF にする．MathJax 本体より前に置く -->
     <script>MathJax = { options: { menuOptions: { settings: { enrich: false } } } };</script>
@@ -14,7 +15,7 @@
 
 <body>
     <header>
-        <a href="../index.html">
+        <a href="../index.html" aria-label="Zundamorphism">
             <div class="logo_1">
                 \[
                     {\mathbb{Z}\textbf{unda}}{\textbf{m}\boldsymbol{\phi}}\phantom{\textbf{rphism}}\vphantom{\overrightarrow{\vphantom{Z}}}
@@ -36,22 +37,37 @@
     <main>
         <div class="welcome">
             <p>Welcome to Official Web Page of Zundamorphism.</p>
-            </br>
-            <p>ver.1.0 beta 1 (07/10/2026): Initial beta released.</p>
-            <p>ver.1.0 beta 2 (07/10/2026): Bug fixes.</p>
-            <p>ver.2.0 beta 1 (09/19/2026): Changed the main page design.</p>
-            <p>ver.2.0 (12/31/2026): Changed the main page design. Added a new page.</p>
+            <dl class="history">
+                <div>
+                    <dt>ver.1.0 beta 1 (<time datetime="2026-07-10">07/10/2026</time>):</dt>
+                    <dd>Initial beta released.</dd>
+                </div>
+                <div>
+                    <dt>ver.1.0 beta 2 (<time datetime="2026-07-10">07/10/2026</time>):</dt>
+                    <dd>Bug fixes.</dd>
+                </div>
+                <div>
+                    <dt>ver.2.0 beta 1 (<time datetime="2026-09-19">09/19/2026</time>):</dt>
+                    <dd>Changed the main page design.</dd>
+                </div>
+                <div>
+                    <dt>ver.2.0 (<time datetime="2026-12-31">12/31/2026</time>):</dt>
+                    <dd>Changed the main page design. Added a new page.</dd>
+                </div>
+                <div>
+                    <dt>ver.2.1 (<time datetime="2027-01-01">01/01/2027</time>):</dt>
+                    <dd>Bug fixes. Improved the mobile layout.</dd>
+                </div>
+            </dl>
         </div>
     </main>
     
     <footer>
         <div id="copyright">
-            <a href="">Copyright &copy 2026 Zundamorphism All rights reserved.</a>
+            <a href="">Copyright &copy; 2027 Zundamorphism All rights reserved.</a>
         </div>
-        <p id="version">ver.2.0 December 31 2026</p>
+        <p id="version">ver.2.1 January 1 2027</p>
     </footer>
-    
-    <script src="../js/copyright.js"></script>
 </body>
 
 </html>
