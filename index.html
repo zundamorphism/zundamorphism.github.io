@@ -5,48 +5,81 @@
 <head>
     <meta name="zundamorphism" content="top page">
     <meta charset="utf-8">
-    <title>top page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zundamorphism</title>
     <link rel="stylesheet" href="css/body/index.css">
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <noscript><style>.loading { visibility: visible !important; }</style></noscript>
 </head>
 
-<body>
+<!--
+    js/index.js が，クラスを付け替える．
+        loading : フォントを待っている間（何も見せない）
+        intro   : 最初の描画アニメーションの間
+        なし    : そのあと
+-->
+<body class="loading">
+    
+    <!-- 矢印の形．長さは，使う場所の幅に合わせて伸びる -->
+    <svg class="definitions" aria-hidden="true">
+        <symbol id="arrow" overflow="visible">
+            <line x1="0" y1="50%" x2="100%" y2="50%" stroke="currentColor" stroke-width="0.04em" stroke-linecap="round"/>
+            <svg x="100%" y="50%" width="1em" height="1em" viewBox="0 0 1000 1000" overflow="visible">
+                <path fill="currentColor" d="M60 0C60 -6 56 -11 51 -13C-6 -32 -50 -72 -86 -117C-114 -153 -135 -197 -144 -244C-146 -253 -154 -260 -164 -260C-175 -260 -184 -251 -184 -240C-184 -239 -183 -237 -183 -236C-173 -183 -150 -134 -117 -92C-95 -64 -69 -40 -39 -20L-39 20C-69 40 -95 64 -117 92C-150 134 -173 183 -183 236C-183 237 -184 239 -184 240C-184 251 -175 260 -164 260C-154 260 -146 253 -144 244C-135 197 -114 153 -86 117C-50 72 -6 32 51 13C56 11 60 6 60 0Z"/>
+            </svg>
+        </symbol>
+    </svg>
+    
     <main>
-        <a>
-            <div class="logo_1">
-                \[
-                    {\mathbb{Z}\textbf{unda}}{\textbf{m}\boldsymbol{\phi}}\phantom{\textbf{rphism}}\vphantom{\overrightarrow{\vphantom{Z}}}
-                \]
-            </div>
-            <div class="logo_2">
-                \[
-                    \phantom{{\mathbb{Z}\textbf{unda}}{\textbf{m}\boldsymbol{\phi}}}\textbf{rphism}\vphantom{\overrightarrow{\vphantom{Z}}}
-                \]
-            </div>
-            <div class="logo_3">
-                \[
-                    \phantom{\mathbb{Z}\textbf{unda}}\overrightarrow{\phantom{{\textbf{m}\boldsymbol{\phi}}\textbf{rphism}}}
-                \]
-            </div>
-        </a>
-        <div class="container">
-            <a href="https://note.com/zundamorphism" class="card" id="ccl_note">
-                <p class="marker" id="note_text">\[\mathrm{Note}\]</p>
-            </a>
-            <a href="https://www.youtube.com/@zundamorphism" class="card" id="ccl_yt">
-                <p class="marker" id="yt_text">\[\rhd\]</p>
-            </a>
-            <a href="html/ker.html" class="card" id="ccl_ker">
-                <p class="marker" id="ker_text">\[\mathrm{ker}\]</p>
-            </a>
-        </div>
+        
+        <!-- ===== ロゴ ===== -->
+        
+        <h1 class="logo" aria-label="Zundamorphism">
+            <button class="logo__ring" aria-label="環を替える"><span class="logo__base">ℤ</span><span class="logo__suffix"><span></span></span></button>
+            <span class="logo__green">unda</span>
+            <span class="logo__under-arrow">
+                <span class="logo__green">m</span>
+                <button class="logo__phi" aria-label="Z を Q，R，C に替える">𝝓</button>
+                <span>rph</span>
+                <span class="logo__i">i</span>
+                <span>sm</span>
+                <button class="logo__arrow arrow" aria-label="矢印を反転する">
+                    <svg class="arrow__line" aria-hidden="true"><use href="#arrow"/></svg>
+                </button>
+            </span>
+        </h1>
+        
+        <!-- ===== 図式 : math → PDF → note → YouTube ===== -->
+        
+        <nav class="diagram">
+            <span class="object" id="math">math</span>
+            <span class="arrow">
+                <svg class="arrow__line" aria-hidden="true"><use href="#arrow"/></svg>
+            </span>
+            <a class="object" id="pdf" href="html/ker.html">PDF</a>
+            <span class="arrow">
+                <svg class="arrow__line" aria-hidden="true"><use href="#arrow"/></svg>
+            </span>
+            <a class="object" id="note" href="https://note.com/zundamorphism">note</a>
+            <span class="arrow">
+                <svg class="arrow__line" aria-hidden="true"><use href="#arrow"/></svg>
+            </span>
+            <a class="object" id="youtube" href="https://www.youtube.com/@zundamorphism">YouTube</a>
+        </nav>
+        
     </main>
     
     <footer>
         <div id="copyright">
-            <a href="html/log.html">Copyright &copy 2026 Zundamorphism All rights reserved.</a>
+            <a href="html/log.html">Copyright &copy; <span id="year">2026</span> Zundamorphism All rights reserved.</a>
         </div>
     </footer>
+    
+    <script src="js/index/tween.js"></script>
+    <script src="js/index/glyphs.js"></script>
+    <script src="js/index/morph.js"></script>
+    <script src="js/index/year.js"></script>
+    <script src="js/index/rings.js"></script>
+    <script src="js/index.js"></script>
 </body>
 
 </html>

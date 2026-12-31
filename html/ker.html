@@ -6,7 +6,9 @@
     <meta name="zundamorphism" content="kernel">
     <meta charset="utf-8">
     <title>ker page</title>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- MathJax：数式をクリックしたときのハイライトを OFF にする．MathJax 本体より前に置く -->
+    <script>MathJax = { options: { menuOptions: { settings: { enrich: false } } } };</script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <link rel="stylesheet" href="../css/body/ker.css">
 </head>
 
@@ -31,35 +33,7 @@
         </a>
     </header>
     
-    <main>
-        <h1 class="pdfs__ttl hidden">Set Theory</h1>
-        <a href="../source/notebooks/set_theory/equiv.pdf" class="pdfs">
-            <div class="pdfs__container hidden">
-                <img class="pdfs__container__pic" src="../source/notebooks/set_theory/equiv.png" alt="zundamon" height="135px"/>
-                <div class="pdfs__container__ttl">
-                    <p>同値関係の入門から基礎まで</p>
-                </div>
-                <div class="pdfs__container__line hidden"></div>
-                <div class="pdfs__container__sum">
-                    <p>この資料では同値関係について解説しています．</p>
-                </div>
-            </div>
-        </a>
-
-        <h1 class="pdfs__ttl hidden">Topology</h1>
-        <a href="../source/notebooks/topology/topology.pdf" class="pdfs">
-            <div class="pdfs__container hidden">
-                <img class="pdfs__container__pic" src="../source/notebooks/topology/topology.png" alt="zundamon" height="135px"/>
-                <div class="pdfs__container__ttl">
-                    <p>位相空間論の入門から基礎まで</p>
-                </div>
-                <div class="pdfs__container__line hidden"></div>
-                <div class="pdfs__container__sum">
-                    <p>この資料では位相空間論について解説しています．</p>
-                </div>
-            </div>
-        </a>
-        
+    <main>        
         <h1 class="pdfs__ttl hidden">Ring Theory</h1>
         <a href="../source/notebooks/ring_theory/exact.pdf" class="pdfs">
             <div class="pdfs__container hidden">
@@ -97,15 +71,17 @@
                 </div>
             </div>
         </a>
-        <a href="../source/notebooks/ring_theory/dual_num.pdf" class="pdfs">
+        
+        <h1 class="pdfs__ttl hidden">Topology</h1>
+        <a href="../source/notebooks/topology/topology.pdf" class="pdfs">
             <div class="pdfs__container hidden">
-                <img class="pdfs__container__pic" src="../source/notebooks/ring_theory/dual_num.png" alt="zundamon" height="135px"/>
+                <img class="pdfs__container__pic" src="../source/notebooks/topology/topology.png" alt="zundamon" height="135px"/>
                 <div class="pdfs__container__ttl">
-                    <p>二重数の入門から基礎まで</p>
+                    <p>位相空間論の入門から基礎まで</p>
                 </div>
                 <div class="pdfs__container__line hidden"></div>
                 <div class="pdfs__container__sum">
-                    <p>この資料では二重数の環について解説しています．</p>
+                    <p>この資料では位相空間論について解説しています．</p>
                 </div>
             </div>
         </a>
@@ -134,6 +110,20 @@
                 <div class="pdfs__container__line hidden"></div>
                 <div class="pdfs__container__sum">
                     <p>About Zundamorphism.</p>
+                </div>
+            </div>
+        </a>
+
+        <h1 class="pdfs__ttl hidden">Software</h1>
+        <a href="zmph-type.html" class="pdfs">
+            <div class="pdfs__container hidden">
+                <img class="pdfs__container__pic" src="../source/zmph-type/zmph-type.png" alt="zmph-type" height="135px"/>
+                <div class="pdfs__container__ttl">
+                    <p>Zmph-Type</p>
+                </div>
+                <div class="pdfs__container__line hidden"></div>
+                <div class="pdfs__container__sum">
+                    <p>Next-Gen LaTeX Editor.</p>
                 </div>
             </div>
         </a>

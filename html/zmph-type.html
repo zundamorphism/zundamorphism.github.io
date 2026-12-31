@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+    <meta name="zundamorphism" content="zmph-type">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Zmph-Type は，ブロックで書く LaTeX エディタです．">
+    <title>Zmph-Type</title>
+    <!-- MathJax：数式をクリックしたときのハイライトを OFF にする．MathJax 本体より前に置く -->
+    <script>MathJax = { options: { menuOptions: { settings: { enrich: false } } } };</script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="../css/body/zmph-type.css">
+</head>
+
+<body>
+    <header>
+        <a href="../index.html">
+            <div class="logo_1">
+                \[
+                    {\mathbb{Z}\textbf{unda}}{\textbf{m}\boldsymbol{\phi}}\phantom{\textbf{rphism}}\vphantom{\overrightarrow{\vphantom{Z}}}
+                \]
+            </div>
+            <div class="logo_2">
+                \[
+                    \phantom{{\mathbb{Z}\textbf{unda}}{\textbf{m}\boldsymbol{\phi}}}\textbf{rphism}\vphantom{\overrightarrow{\vphantom{Z}}}
+                \]
+            </div>
+            <div class="logo_3">
+                \[
+                    \phantom{\mathbb{Z}\textbf{unda}}\overrightarrow{\phantom{{\textbf{m}\boldsymbol{\phi}}\textbf{rphism}}}
+                \]
+            </div>
+        </a>
+    </header>
+    
+    <main>
+        
+        <!-- ===== 表題 ===== -->
+        
+        <section class="hero" data-steps="1">
+            <div class="hero__stage">
+                <svg class="hero__ring" viewBox="-160 -160 320 320" aria-hidden="true"></svg>
+                <h1 class="hero__ttl" aria-label="Zmph-Type">
+                    <span class="title_1">\[ {\mathbb{Z}\textbf{m}}\phantom{\textbf{ph-Type}} \]</span>
+                    <span class="title_2">\[ \phantom{\mathbb{Z}\textbf{m}}\textbf{ph-Type} \]</span>
+                    <svg class="title_3" viewBox="152 394 1616 191" aria-hidden="true"><path d="M924.5 322H352M410 254.5C398.5 290 376 311.5 350.5 321.5M410 389.5C398.5 354 376 332 350.5 322"/></svg>
+                </h1>
+                <p class="hero__sum">LaTeXの緻密な制御に<br>モダンアプリの直感的な操作性を</p>
+                <p class="hero__down" aria-hidden="true">\(\downarrow\)</p>
+            </div>
+        </section>
+        
+        <!-- ===== 1. ダイナミックサジェスト ===== -->
+        
+        <section class="scene" id="suggest" data-steps="8">
+            <div class="scene__stage">
+                <div class="scene__txt">
+                    <p class="scene__en">Dynamic Suggest</p>
+                    <h2 class="scene__ttl">ホイールによる<wbr>ダイナミック<wbr>サジェスト</h2>
+                    <p class="scene__sum"><span data-from="0">LaTeXに最適化されたラジアルメニューが，常に関連する記号やコマンドを表示します．</span><span data-from="7">サジェストは個別にON-OFFできます．</span></p>
+                </div>
+                <div class="scene__demo" aria-hidden="true" inert>
+                    <div class="app" data-w="640" data-h="490">
+                        <div data-from="0" data-to="6">
+                            <div class="sheet" id="sheet_1">
+                                <span data-from="0" data-to="0">\(f\colon X\)</span>
+                                <span data-from="1" data-to="2">\(f\colon X\to\)</span>
+                                <span data-from="3" data-to="5">\(f\colon X\hookrightarrow\)</span>
+                                <span data-from="6">\(f\colon X\hookrightarrow\mathbb{R}\)</span>
+                            </div>
+                            <div class="bar gray" id="line_bar"><b class="mathjax_ignore">別行の数式(\[ \])</b><i class="fold"></i></div>
+                            <div class="card gray" id="line_card">
+                                <div class="ln act" data-n="1"><code>f <!---->\colon X<span class="typing" data-from="1" data-to="2"><span> \to</span></span><span class="typing" data-from="3"><span> \hookrightarrow</span></span><span class="typing" data-from="4" data-to="5"><span> \mathbb</span></span><span class="typing" data-from="6"><span> \mathbb{R}</span></span></code><i class="caret"></i></div>
+                            </div>
+                            <div class="wheel" style="--at: 14" data-from="1" data-to="2" data-pick="1:0 2:4">
+                                <ol><li>\(\to\)</li><li>\(\rightarrow\)</li><li>\(\mapsto\)</li><li>\(\longmapsto\)</li><li>\(\hookrightarrow\)</li><li>\(\rightarrowtail\)</li><li>\(\twoheadrightarrow\)</li><li>\(\overset{\square}{\to}\)</li></ol>
+                                <ol><li>\(\xrightarrow{\sim}\)</li><li>\(\longrightarrow\)</li><li>\(\dashrightarrow\)</li><li>\(\top\)</li></ol>
+                                <p class="wheel__name"><span data-from="0" data-to="1">\to</span><span data-from="2">\hookrightarrow</span></p>
+                            </div>
+                            <div class="wheel" style="--at: 34" data-from="4" data-to="5" data-pick="4:0 5:4">
+                                <ol><li>\(\mathbb{Z}\)</li><li>\(\mathbf{Z}\)</li><li>\(\mathbb{Q}\)</li><li>\(\mathbf{Q}\)</li><li>\(\mathbb{R}\)</li><li>\(\mathbf{R}\)</li><li>\(\mathbb{C}\)</li><li>\(\mathbf{C}\)</li></ol>
+                                <ol><li>\(\mathbb{F}_{\square}\)</li><li>\(\mathbb{Z}_{\square}\)</li><li>\(\mathbb{Q}_{\square}\)</li><li>\(\mathbb{N}\)</li><li>\(\mathbf{N}\)</li><li>\(\mathbb{A}\)</li></ol>
+                                <p class="wheel__name"><span data-from="0" data-to="4">\mathbb{Z}</span><span data-from="5">\mathbb{R}</span></p>
+                            </div>
+                        </div>
+                        <div class="panel" data-from="7">
+                            <p class="seg"><span>全般</span><span>エディタ</span><span class="on">補助</span><span>辞書</span></p>
+                            <h3>サジェスチョン</h3>
+                            <ul>
+                                <li><b>記号候補</b><small>関連する記号を候補に出します．</small><i class="tog"></i></li>
+                                <li><b>入力補助ツール</b><small>右クリックで道具を出します．</small><i class="tog"></i></li>
+                                <li><b>略記補助</b><small>&lt;=&gt; で \iff，-{f}-&gt; で \xrightarrow{f} などを候補に出します．</small><i class="tog"></i></li>
+                                <li><b>数学語候補</b><small>「従って」などの言い回しを候補に出します．</small><i class="tog" data-off="8"></i></li>
+                                <li><b>定理・式番号参照</b><small>\ref で定理や数式の番号を候補に出します．</small><i class="tog"></i></li>
+                                <li><b>数学用語候補</b><small>「そいである」で素イデアルなどを候補に出します．</small><i class="tog"></i></li>
+                                <li><b>数学者名候補</b><small>「はうすどるふ」で Hausdorff を候補に出します．</small><i class="tog"></i></li>
+                            </ul>
+                        </div>
+                        <span class="cursor" data-from="7" data-path="0:600,470 7:600,440 8:510,262"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== 2. ブロック ===== -->
+        
+        <section class="scene flip" id="block" data-steps="14">
+            <div class="scene__stage">
+                <div class="scene__txt">
+                    <p class="scene__en">Blocks</p>
+                    <h2 class="scene__ttl">ブロック単位の<wbr>直感的な操作</h2>
+                    <p class="scene__sum"><span data-from="0">各種環境は全てブロックとして処理される為，並び替えはドラッグでできます．</span><span data-from="5">同じ種類のブロックは，結合できます．</span><span data-from="7">複製，削除，コメントアウトは，右端の ＋，×，％ を押すだけです．</span><span data-from="13">また，編集中のブロック以外は簡易プレビュー表示になります．</span></p>
+                </div>
+                <div class="scene__demo" aria-hidden="true" inert>
+                    <div class="app" data-w="660" data-h="450">
+                        <div class="grp" id="grp_def">
+                            <div class="bar def"><b>定義(definition)</b><s>名前</s><s>thm:label</s><i class="fold"></i></div>
+                            <div class="card def"><p class="view"><strong>定義 1.</strong> 群 \(G\) の部分集合 \(H\) が，同じ演算で群になるとき，\(H\) を<strong>部分群</strong>という．</p></div>
+                        </div>
+                        <div class="grp" id="grp_prf">
+                            <div class="bar gray"><svg class="dash"></svg><b>証明(proof)</b><s>名前</s><s>thm:label</s><i class="fold"></i></div>
+                            <div class="card gray" id="prf_1"><svg class="dash"></svg><p class="view"><em>証明.</em> <span>\(G\) は左剰余類 \(gH\) の非交和である．</span></p><p class="view" id="prf_more">どの \(gH\) も \(H\) と同じ濃度をもつ．<i class="qed"></i></p></div>
+                            <div class="card" id="prf_2"><p class="view">どの \(gH\) も \(H\) と同じ濃度をもつ．</p><i class="qed"></i></div>
+                            <p class="seam" data-from="5" data-to="5">ブロックを結合</p>
+                            <svg class="signs" data-from="11" data-to="12" data-on="pct" viewBox="0 0 80 60"></svg>
+                        </div>
+                        <div class="zones" data-from="3" data-to="3"><span class="on">定義の外に置く</span><span>定義の中に置く</span></div>
+                        <div class="grp" id="grp_two">
+                            <div class="bar thm"><b>定理(theorem)</b><s>名前</s><s>thm:label</s><i class="fold"></i></div>
+                            <div class="card thm"><p class="view"><strong>定理 3.</strong> <span class="it">有限群 \(G\) の部分群 \(H\) について，\(|G|=[G:H]\,|H|\) が成り立つ．</span></p></div>
+                            <svg class="signs" data-from="9" data-to="9" data-on="del" viewBox="0 0 80 60"></svg>
+                        </div>
+                        <div class="grp" id="grp_thm" data-held="1:0,266 2:8,215 3:22,117">
+                            <div class="bar thm"><b>定理(theorem)</b><s>名前</s><s>thm:label</s><i class="fold"></i></div>
+                            <div class="card thm">
+                                <p class="view"><strong>定理 2.</strong> <span class="it">有限群 \(G\) の部分群 \(H\) について，\(|G|=[G:H]\,|H|\) が成り立つ．</span></p>
+                                <div class="ln act" data-n="1"><i class="caret"></i><code>有限群 $G$ の部分群 $H$ について，$|G| = [G:H] \, |H|$ が成り立つ．</code></div>
+                            </div>
+                            <svg class="signs" data-from="7" data-to="8" data-on="add" viewBox="0 0 80 60"></svg>
+                        </div>
+                        <span class="cursor" data-path="0:420,420 1:330,269 2:338,218 3:352,120 4:352,120 5:376,315 6:376,315 7:625,131 8:625,131 9:616,217 10:616,217 11:616,258 12:616,258 13:566,176 14:566,176"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== 3. ハイブリッドエディタ ===== -->
+        
+        <section class="scene wide" id="hybrid" data-steps="6">
+            <div class="scene__stage">
+                <div class="scene__txt">
+                    <p class="scene__en">Hybrid Editor<span class="pro">Pro</span></p>
+                    <h2 class="scene__ttl">ハイブリッドエディタ</h2>
+                    <p class="scene__sum"><span data-from="0" data-to="1">見やすさと編集しやすさの良いとこ取りをすべく，CUIとGUIをハイブリッドしました．</span><span data-from="2">編集中の行は通常のコード表示になります．</span></p>
+                </div>
+                <div class="scene__demo" aria-hidden="true" inert>
+                    <div class="app" data-w="880" data-h="312">
+                        <div class="half" id="half_cui">
+                            <h3>CUI</h3>
+                            <div class="card mathjax_ignore">
+                                <div class="ln" data-n="1"><code>整数全体の集合を $\mathbb{Z}$ とする．バーゼル問題の答は</code></div>
+                                <div class="ln" data-n="2"><code>\[</code></div>
+                                <div class="ln" data-n="3"><code>  \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}</code></div>
+                                <div class="ln" data-n="4"><code>\]</code></div>
+                                <div class="ln" data-n="5"><code>である．次の写像を考える．</code></div>
+                                <div class="ln" data-n="6"><code>\begin{itemize}</code></div>
+                                <div class="ln" data-n="7"><code>  \item 単射 $f \colon X \hookrightarrow Y$</code></div>
+                                <div class="ln" data-n="8"><code>  \item 全射 $g \colon Y \twoheadrightarrow Z$</code></div>
+                                <div class="ln" data-n="9"><code>\end{itemize}</code></div>
+                                <div class="ln" data-n="10"><code>したがって $\alpha \in \mathbb{C} \setminus \mathbb{Q}$ である．</code></div>
+                            </div>
+                        </div>
+                        <div class="half" id="half_gui">
+                            <h3>GUI</h3>
+                            <div class="sheet">
+                                <p>整数全体の集合を \(\mathbb{Z}\) とする．バーゼル問題の答は</p>
+                                <p class="ctr">\(\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^{2}}=\frac{\pi^{2}}{6}\)</p>
+                                <p>である．次の写像を考える．</p>
+                                <p class="item">単射 \(f\colon X\hookrightarrow Y\)</p>
+                                <p class="item">全射 \(g\colon Y\twoheadrightarrow Z\)</p>
+                                <p>したがって \(\alpha\in\mathbb{C}\setminus\mathbb{Q}\) である．</p>
+                            </div>
+                        </div>
+                        <div class="card" id="mix">
+                            <div class="ln" data-n="1" data-act="0-1"><span class="hy">整数全体の集合を <b class="f">ℤ</b> とする．バーゼル問題の答は</span><code>整数全体の集合を $\mathbb{Z}$ とする．バーゼル問題の答は<i class="caret"></i></code></div>
+                            <div class="scp" data-act="2-2"><i class="sc"><b>[]</b></i>
+                                <div class="ln tall" data-n="2" data-act="2-2"><span class="hy"><span class="lim"><u>∞</u><u>∑</u><u>n<b class="rel">=</b>1</u></span><span class="frac"><u>1</u><u>n<sup>2</sup></u></span> <b class="rel">=</b> <span class="frac"><u><b>π</b><sup>2</sup></u><u>6</u></span><i class="end"></i></span><code>\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}<i class="caret"></i><i class="end"></i></code></div>
+                            </div>
+                            <div class="ln" data-n="3"><span class="hy">である．次の写像を考える．</span><code>である．次の写像を考える．</code></div>
+                            <div class="scp" data-act="3-4"><i class="sc"><b>itm</b></i>
+                                <div class="ln" data-n="4" data-act="3-3"><span class="hy"><i class="dot">•</i>単射 <var>f</var> <b>:</b> <var>X</var> <b>↪</b> <var>Y</var></span><code>\item 単射 $f \colon X \hookrightarrow Y$<i class="caret"></i></code></div>
+                                <div class="ln" data-n="5" data-act="4-4"><span class="hy"><i class="dot">•</i>全射 <var>g</var> <b>:</b> <var>Y</var> <b>↠</b> <var>Z</var><i class="end"></i></span><code>\item 全射 $g \colon Y \twoheadrightarrow Z$<i class="caret"></i><i class="end"></i></code></div>
+                            </div>
+                            <div class="ln" data-n="6" data-act="5-6"><span class="hy">したがって <b>α</b> <b>∈</b> <b class="f">ℂ</b> <b>∖</b> <b class="f">ℚ</b> である．</span><code>したがって $\alpha \in \mathbb{C} \setminus \mathbb{Q}$ である．<i class="caret"></i></code></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== 4. スコープインディケータ ===== -->
+        
+        <section class="scene wide" id="scope" data-steps="7">
+            <div class="scene__stage">
+                <div class="scene__txt">
+                    <p class="scene__en">Scope Indicator<span class="pro">Pro</span></p>
+                    <h2 class="scene__ttl">スコープ<wbr>インディケータ</h2>
+                    <p class="scene__sum"><span data-from="0" data-to="2">環境の範囲を視覚化することで，<code>\begin{*}\begin{*}\begin{*}\end{*}\end{*}\begin{*}\end{*}\end{*}</code> から解放！</span><span data-from="3" data-to="4">環境の閉じ忘れも防げます．</span><span data-from="5">各スコープはドラッグで範囲を変えられます．</span></p>
+                </div>
+                <div class="scene__demo" aria-hidden="true" inert>
+                    <div class="app" data-w="640" data-h="384">
+                        <div class="card" id="scopes">
+                            <div class="ln" data-n="1"><span class="hy"><var>I</var> を単位行列，<var>J</var> を 90<sup><b>∘</b></sup> の回転を表す行列とする．</span><code>$I$ を単位行列，$J$ を $90^\circ$ の回転を表す行列とする．</code></div>
+                            <div class="ln kw" data-n="2"><code>\begin{enumerate}</code></div>
+                            <div class="scp" id="scp_enu"><i class="sc" data-path="0:0,0 5:0,0 6:0,34 7:0,34"><b>enu</b></i>
+                                <div class="ln in1" data-n="3" data-m="2"><span class="hy"><i class="num">(1)</i>実数 <var>t</var> と整数 <var>n</var> <b>≥</b> 0 について，次が成り立つ．</span><code>  \item 実数 $t$ と整数 $n \geq 0$ について，次が成り立つ．</code></div>
+                                <div class="ln kw" data-n="4"><code>  \begin{align}</code></div>
+                                <div class="scp in2"><i class="sc"><b>ali</b></i>
+                                    <div class="ln big" data-n="5" data-m="3"><span class="hy">e<sup>tJ</sup> <b class="rel al">=</b> <span class="lim"><u>∞</u><u>∑</u><u>n<b class="rel">=</b>0</u></span><span class="frac"><u>t<sup>n</sup></u><u>n!</u></span> J<sup>n</sup> <b class="rel">=</b></span><code>    e^{tJ} &amp;= \sum_{n=0}^{\infty} \frac{t^n}{n!} J^n =</code></div>
+                                    <div class="ln kw" data-n="6"><code>    \begin{pmatrix}</code></div>
+                                    <div class="scp in3" data-act="2-2"><i class="sc"><b>pmt</b></i>
+                                        <div class="ln" data-n="7" data-m="4"><span class="hy"><b class="op">cos</b> t <b class="amp">&amp;</b> -<b class="op">sin</b> t</span><code>      \cos t &amp; -\sin t \\</code><q><svg viewBox="0 0 20 14"><path d="M18 1.5v3a4 4 0 0 1-4 4H2.5M6.5 4.5L2 8.5l4.5 4"/></svg><svg viewBox="0 0 20 14"><path d="M18 1.5v3a4 4 0 0 1-4 4H2.5M6.5 4.5L2 8.5l4.5 4"/></svg></q></div>
+                                        <div class="ln" data-n="8" data-m="5" data-act="2-2" style="--i: 6"><span class="hy"><b class="op">sin</b> t <b class="amp">&amp;</b> <b class="op">cos</b> t</span><code>      \sin t &amp; \cos t</code></div>
+                                        <i class="over" style="--x: 207; --n: 8; --x2: 219; --n2: 15">,</i>
+                                    </div>
+                                    <div class="ln kw" data-n="9"><code>    \end{pmatrix}, \\</code></div>
+                                    <div class="ln" data-n="10" data-m="6"><span class="hy">J<sup>n</sup>  <b class="rel al">=</b></span><code>    J^n &amp;=</code></div>
+                                    <div class="ln kw" data-n="11"><code>    \begin{cases}</code></div>
+                                    <div class="scp in3" data-act="3-4"><i class="sc"><b>cs</b></i>
+                                        <div class="ln" data-n="12" data-m="7"><span class="hy">(-1)<sup>k</sup> I <b class="amp">&amp;</b> (n <b class="rel">=</b> 2k)</span><code>      (-1)^k I &amp; (n = 2k) \\</code><q><svg viewBox="0 0 20 14"><path d="M18 1.5v3a4 4 0 0 1-4 4H2.5M6.5 4.5L2 8.5l4.5 4"/></svg></q></div>
+                                        <div class="ln" data-n="13" data-m="8" data-act="3-4" style="--i: 6"><span class="hy">(-1)<sup>k</sup> J <b class="amp">&amp;</b> (n <b class="rel">=</b> 2k+1)</span><code>      (-1)^k J &amp; (n = 2k+1)</code></div>
+                                        <i class="over" style="--x: 260; --n: 19; --x2: 267; --n2: 21"><i class="end"></i></i>
+                                    </div>
+                                    <div class="ln kw" data-n="14"><code>    \end{cases}</code></div>
+                                </div>
+                                <div class="ln kw" data-n="15"><code>  \end{align}</code></div>
+                                <div class="ln in1" id="ln_two" data-n="16" data-m="9"><span class="hy"><i class="num">(2)</i><var>e<sup>tJ</sup></var> は直交行列である．<i class="end"></i></span><code>  \item $e^{tJ}$ は直交行列である．</code></div>
+                            </div>
+                            <div class="ln kw" data-n="17"><code>\end{enumerate}</code></div>
+                            <div class="ln" id="ln_last" data-n="18" data-m="10"><span class="hy">特に，<b class="op">det</b> <var>e<sup>tJ</sup></var> <b class="rel">=</b> 1 である．<i class="end"></i></span><code>特に，$\det e^{tJ} = 1$ である．</code></div>
+                            <i class="drop" data-from="6" data-to="6"></i>
+                        </div>
+                        <span class="cursor" data-from="5" data-path="0:330,300 5:58,322 6:58,356 7:58,356"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 5. TikZ・tikz-cd・表ツール ===== -->
+        
+        <section class="scene wide" id="tool" data-steps="14">
+            <div class="scene__stage">
+                <div class="scene__txt">
+                    <p class="scene__en">TikZ, tikz-cd &amp; Tables<span class="pro">Pro</span></p>
+                    <h2 class="scene__ttl">TikZ・tikz-cd・<wbr>表ツール</h2>
+                    <p class="scene__sum"><span data-from="0" data-to="3">TikZツールでは，点・直線・円などを選んで作図できます．</span><span data-from="4" data-to="8">tikz-cdツールでは，格子状に対象を入力し，矢印をドラッグで引くだけで図式が作れます．</span><span data-from="9">表ツールでは，Excel感覚でtabularを編集できます．</span></p>
+                </div>
+                <div class="scene__demo" aria-hidden="true" inert>
+                    <div class="app" data-w="1040" data-h="490">
+                        
+                        <!-- TikZ -->
+                        <div class="board" data-from="0" data-to="3">
+                            <div class="left">
+                                <div class="bar fig"><b>作図(TikZ)</b><s>キャプション</s><s>fig:label</s><i class="dots"></i><i class="fold"></i></div>
+                                <div class="card fig code">
+                                    <div class="ln" data-n="1"><code>\draw[-&gt;] (-1.5,0) -- (1.5,0);</code></div>
+                                    <div class="ln grow" data-n="2" data-from="3"><code>\draw (0,0) circle[radius=1];</code></div>
+                                    <div class="ln" data-n="2" data-n2="3"><code>\draw[-&gt;] (0,-1.5) -- (0,1.5);</code></div>
+                                </div>
+                            </div>
+                            <div class="right">
+                                <div class="sheet"><svg viewBox="-280 -75 560 150"><path d="M-57 0H54M46 -6Q50 -2 55 0Q50 2 46 6M0 57V-54M-6 -46Q-2 -50 0 -55Q2 -50 6 -46"/><circle r="38" pathLength="1" data-from="3"/></svg></div>
+                                <ul class="tabs"><li data-act="0-1">点</li><li>直線</li><li>長方形</li><li data-act="2-3">円</li><li>閉曲線</li><li>グラフ</li><li>垂線</li><li>接線</li><li>交点</li><li>座標軸</li><li>文字</li></ul>
+                                <div class="form" data-from="0" data-to="1"><p><b>位置</b><span class="sel">座標</span></p><p><b>座標</b><span>1,1</span></p><p><b>名前(\coordinate)</b><span>P</span></p><p><b>ラベル(node)</b><span>$P$</span></p><p><b>ラベル位置</b><span class="sel">右上(above right)</span></p><p><b>色(draw)</b><i class="none black"></i>black</p><p><b>点の大きさ</b><span>1.5pt</span></p><p><b></b><em class="add">追加</em></p></div>
+                                <div class="form" data-from="2"><p><b>形</b><span class="sel">円</span></p><p><b>中心</b><span>0,0</span></p><p><b>半径</b><span>1</span></p><p><b>線の色(draw)</b><i class="none"></i>標準</p><p><b>太さ(line width)</b><span class="sel">標準</span></p><p><b>線種(dash pattern)</b><span class="sel">実線(solid)</span></p><p><b>塗り(fill)</b><i class="none"></i>なし</p><p><b>塗りの不透明度(fill opacity)</b><span>1</span></p><p><b></b><em class="add">追加</em></p></div>
+                            </div>
+                            <span class="cursor" data-path="0:760,540 1:556,280 2:556,280 3:784,456"></span>
+                        </div>
+                        
+                        <!-- tikz-cd -->
+                        <div class="board" data-from="4" data-to="8">
+                            <div class="left">
+                                <div class="bar fig"><b>可換図式(tikz-cd)</b><s>キャプション</s><s>fig:label</s><i class="dots"></i><i class="fold"></i></div>
+                                <div class="card fig code">
+                                    <div class="ln" data-n="1"><code>A <span data-in="7">\arrow[r, "f"] </span><span data-in="8">\arrow[d, "g"'] </span>&amp; B <span data-in="8">\arrow[d, "h"] </span>\\</code></div>
+                                    <div class="ln" data-n="2"><code>C <span data-in="8">\arrow[r, "k"'] </span>&amp; <span data-in="5">D</span></code></div>
+                                </div>
+                            </div>
+                            <div class="right">
+                                <div class="sheet grid"><svg viewBox="-280 -129 560 258"></svg>
+                                    <span class="obj" style="--c: -1; --r: -1">\(A\)</span><span class="obj" id="obj_b" style="--c: 1; --r: -1">\(B\)</span><span class="obj" style="--c: -1; --r: 1">\(C\)</span><span class="obj" id="obj_d" style="--c: 1; --r: 1" data-from="5">\(D\)</span>
+                                    <span class="lab" id="lab_f" style="--x: 0; --y: -40" data-from="7">\(f\)</span><span class="lab" style="--x: -50; --y: 0" data-from="8">\(g\)</span><span class="lab" style="--x: 51; --y: 0" data-from="8">\(h\)</span><span class="lab" style="--x: 0; --y: 41" data-from="8">\(k\)</span>
+                                </div>
+                                <div class="form mid" data-from="0" data-to="4"><p><b>矢印</b><span class="sel">普通(-&gt;)</span></p><small>格子点をダブルクリックして対象の名前を入力，対象からドラッグで射．</small></div>
+                                <div class="form mid" data-from="5" data-to="5"><p><b>対象</b><span class="focus">D</span></p><p><b>矢印</b><span class="sel">普通(-&gt;)</span></p><p><b></b><em>削除</em></p></div>
+                                <div class="form mid" data-from="6" data-to="6"><p><b>矢印</b><span class="sel">普通(-&gt;)</span></p><small>格子点をダブルクリックして対象の名前を入力，対象からドラッグで射．</small></div>
+                                <div class="form mid" data-from="7" data-to="7"><p><b>矢印</b><span class="sel">普通(-&gt;)</span></p><p><b>ラベル</b><span class="focus">f</span></p><p><b>ラベル位置</b><u class="seg"><span class="on">左</span><span>右</span><span>線上</span></u></p><p><b>曲げ</b><u class="seg"><span class="on">なし</span><span>左</span><span>右</span></u></p><p><b></b><em>削除</em></p></div>
+                                <div class="form mid" data-from="8"><p><b>矢印</b><span class="sel">普通(-&gt;)</span></p><small>格子点をダブルクリックして対象の名前を入力，対象からドラッグで射．</small></div>
+                            </div>
+                            <span class="cursor" data-path="4:800,158 5:800,158 6:792,100 7:800,100 8:860,236"></span>
+                        </div>
+                        
+                        <!-- 表 -->
+                        <div class="board" data-from="9">
+                            <div class="left">
+                                <div class="bar fig"><b>表(tabular)</b><s>キャプション</s><s>tab:label</s><i class="dots"></i><i class="fold"></i></div>
+                                <div class="card fig code">
+                                    <div class="ln" data-n="1"><code>\begin{tabular}{ccc}</code></div>
+                                    <div class="ln" data-n="2"><code>   <span data-in="10">$n$ </span>&amp; <span data-in="10">$n^2$ </span>&amp; <span data-in="10">$n^3$ </span>\\</code></div>
+                                    <div class="ln grow" data-n="3" data-from="12"><code>   \hline</code></div>
+                                    <div class="ln" data-n="3" data-n2="4"><code>   <span data-in="14">$1$ </span>&amp; <span data-in="14">$1$ </span>&amp; <span data-in="14">$1$ </span>\\</code></div>
+                                    <div class="ln" data-n="4" data-n2="5"><code>   <span data-in="14">$2$ </span>&amp; <span data-in="14">$4$ </span>&amp; <span data-in="14">$8$</span></code></div>
+                                    <div class="ln" data-n="5" data-n2="6"><code>\end{tabular}</code></div>
+                                </div>
+                            </div>
+                            <div class="right">
+                                <div class="sheet cells"><svg viewBox="-280 -75 560 150"></svg>
+                                    <table><tr><td data-from="10">\(n\)</td><td data-from="10">\(n^{2}\)</td><td data-from="10">\(n^{3}\)</td></tr><tr><td data-from="14">\(1\)</td><td data-from="14">\(1\)</td><td data-from="14">\(1\)</td></tr><tr><td data-from="14">\(2\)</td><td data-from="14">\(4\)</td><td data-from="14">\(8\)</td></tr></table>
+                                    <span class="box" data-from="9" data-to="9">$n$</span>
+                                    <i class="pick" data-from="10"></i>
+                                </div>
+                                <ul class="tabs"><li data-act="9-11,13-14">セル</li><li data-act="12-12">罫線</li><li>行・列</li><li>列の書式</li><li>データ</li></ul>
+                                <div class="form" data-from="9" data-to="9"><h4>1 行 1 列</h4><p><b>内容</b><span></span></p><p><b>揃え</b><u class="seg"><span class="on">列</span><span>左</span><span>中央</span><span>右</span></u></p><p><b>文字</b><u class="seg"><span>B</span><span><i>I</i></span></u></p><p><b></b><span class="sel faint">大きさ</span></p><p><b>文字色(\textcolor)</b><i class="none"></i>標準</p><p><b>背景(\cellcolor)</b><i class="none"></i>なし</p><p><b>罫線</b><q><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M1 2h14"/></svg><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M1 14h14"/></svg><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M2 1v14"/></svg><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M14 1v14"/></svg><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M2 2h12v12h-12z"/></svg><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M2 2h12v12h-12zM8 2v12M2 8h12"/></svg><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M0 0"/></svg></q></p><p><b>結合(\multicolumn)</b><span class="xs">1</span>列 ×<span class="xs">1</span>行</p></div>
+                                <div class="form" data-from="10" data-to="11"><h4>2 行 3 列</h4><p><b>内容</b><span></span></p><p><b>揃え</b><u class="seg"><span class="on">列</span><span>左</span><span>中央</span><span>右</span></u></p><p><b>文字</b><u class="seg"><span>B</span><span><i>I</i></span></u></p><p><b></b><span class="sel faint">大きさ</span></p><p><b>文字色(\textcolor)</b><i class="none"></i>標準</p><p><b>背景(\cellcolor)</b><i class="none"></i>なし</p><p><b>罫線</b><q><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M1 2h14"/></svg><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M1 14h14"/></svg><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M2 1v14"/></svg><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M14 1v14"/></svg><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M2 2h12v12h-12z"/></svg><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M2 2h12v12h-12zM8 2v12M2 8h12"/></svg><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M0 0"/></svg></q></p><p><b>結合(\multicolumn)</b><span class="xs">1</span>列 ×<span class="xs">1</span>行</p></div>
+                                <div class="form" data-from="12" data-to="12"><h4>横の罫線<code>\hline</code></h4><p><b>種類</b><span class="sel">実線(\hline)</span></p><p><b>太さ</b><span class="xs">0.4</span>pt</p><p><b>色</b><i class="none"></i>標準</p><p><b>列</b><span class="xs">1</span>–<span class="xs">3</span>/ 3</p><p><b></b><em>削除</em></p></div>
+                                <div class="form" data-from="13"><h4>2 行 1 列 – 3 行 3 列</h4><p><b>揃え</b><u class="seg"><span class="on">列</span><span>左</span><span>中央</span><span>右</span></u></p><p><b>文字</b><u class="seg"><span>B</span><span><i>I</i></span></u></p><p><b></b><span class="sel faint">大きさ</span></p><p><b>文字色(\textcolor)</b><i class="none"></i>標準</p><p><b>背景(\cellcolor)</b><i class="none"></i>なし</p><p><b>罫線</b><q><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M1 2h14"/></svg><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M1 14h14"/></svg><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M2 1v14"/></svg><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M14 1v14"/></svg><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M2 2h12v12h-12z"/></svg><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M2 2h12v12h-12zM8 2v12M2 8h12"/></svg><svg viewBox="0 0 16 16"><path d="M2 2h12v12h-12zM8 2v12M2 8h12"/><path class="hv" d="M0 0"/></svg></q></p><p><b>結合(\multicolumn)</b><span class="xs">1</span>列 ×<span class="xs">1</span>行</p></div>
+                            </div>
+                            <span class="cursor" data-path="9:702,46 10:820,76 11:792,58 12:848,58 13:830,112 14:900,196"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== 6. 辞書 ===== -->
+        
+        <section class="scene" id="dict" data-steps="7">
+            <div class="scene__stage">
+                <div class="scene__txt">
+                    <p class="scene__en">Dictionary<span class="pro">Pro</span></p>
+                    <h2 class="scene__ttl">定義式・公式・<wbr>ユーザー辞書</h2>
+                    <p class="scene__sum"><span data-from="0">面倒な定義式や公式，或いは謝辞などは，辞書を活用しましょう．</span><span data-from="3">「`ガンマ関数」「`正規分布」などと入力するだけで，その定義式や関連公式が入力できます．</span></p>
+                </div>
+                <div class="scene__demo" aria-hidden="true" inert>
+                    <div class="app" data-w="600" data-h="490">
+                        <div class="sheet" id="dict_sheet">
+                            <span data-from="2" data-to="2">日頃よりご指導くださった〇〇先生に，深く感謝いたします．</span>
+                            <span data-from="3" data-to="3">ここで ‘ガンマ関数</span>
+                            <span data-from="4" data-to="4">ここで \(\Gamma(s)=\int_{0}^{\infty}t^{s-1}e^{-t}\,dt\)</span>
+                            <span data-from="5" data-to="6">‘正規分布</span>
+                            <span data-from="7">\(f(x)=\frac{1}{\sqrt{2\pi}\,\sigma}e^{-\frac{(x-\mu)^{2}}{2\sigma^{2}}}\)</span>
+                        </div>
+                        <div class="card" id="dict_card">
+                            <div class="ln act" data-n="1"><div class="sw">
+                                <code data-from="0" data-to="1"><i class="caret"></i></code>
+                                <code data-from="2" data-to="2">日頃よりご指導くださった<mark>〇〇</mark>先生に，深く感謝いたします．</code>
+                                <code data-from="3" data-to="3">ここで `ガンマ関数<i class="caret"></i></code>
+                                <code data-from="4" data-to="4">ここで $\Gamma(s) = \int_{0}^{\infty} t^{s-1} e^{-t}\, dt$<i class="caret"></i></code>
+                                <code data-from="5" data-to="6">`正規分布<i class="caret"></i></code>
+                                <code data-from="7">$f(x) = \frac{1}{\sqrt{2\pi}\, \sigma} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$<i class="caret"></i></code>
+                            </div></div>
+                        </div>
+                        
+                        <div class="book" data-from="0" data-to="1">
+                            <ul class="icons"><li><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></li><li></li><li class="on"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><b>辞書</b></li><li><em class="mathjax_ignore">\[ \]</em></li><li><svg viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="11" rx="2.5"/><path d="M8 5h9.5A2.5 2.5 0 0 1 20 7.500V15M10 11v5M7.500 13.500h5"/></svg></li></ul>
+                            <div class="pop">
+                                <p class="seg dark"><span data-act="0-0">代数</span><span>幾何</span><span>解析</span><span>統計</span><span>離散数学</span><span>論理学</span><span data-act="1-1">文例</span></p>
+                                <div class="sw">
+                                    <div data-from="0" data-to="0">
+                                        <h4 class="on">式と計算<i>4</i></h4>
+                                        <h5>不等式の証明</h5>
+                                        <ol class="cards c3"><li><div>\(\begin{gathered}\tfrac{a_1+\cdots+a_n}{n}\\ \ge\sqrt[n]{a_1\cdots a_n}\quad(a_i\ge0)\end{gathered}\)</div><b>相加・相乗平均（n 個）</b></li></ol>
+                                        <h5>式の形</h5>
+                                        <ol class="cards c3"><li><div>\(f(x)=\begin{cases}x&(x\ge0)\\-x&(x<0)\end{cases}\)</div><b>場合分けの関数</b></li><li><div>\(\begin{aligned}f(x)&=(x+1)^2-1\\&=x^2+2x\end{aligned}\)</div><b>式変形</b></li><li><div>\(\begin{aligned}|a+b|^2&=|a|^2+2\,\mathrm{Re}(a\bar b)+|b|^2\\&\le|a|^2+2|a||b|+|b|^2\\&=(|a|+|b|)^2\end{aligned}\)</div><b>不等式の連鎖</b></li></ol>
+                                        <h4>方程式<i>8</i></h4><h4>複素数<i>2</i></h4><h4>整数論<i>45</i></h4>
+                                    </div>
+                                    <div data-from="1">
+                                        <h4>アブストラクト<i>24</i></h4>
+                                        <h4 class="on">謝辞<i>12</i></h4>
+                                        <h5>指導教員</h5>
+                                        <p class="sent hit">日頃よりご指導くださった<i>〇〇</i>先生に，深く感謝いたします．</p>
+                                        <p class="sent">本研究の課題を与えてくださった<i>〇〇</i>先生に感謝いたします．</p>
+                                        <h5>議論・助言</h5>
+                                        <p class="sent">有益な議論をしてくださった<i>〇〇</i>氏に感謝いたします．</p>
+                                        <p class="sent">原稿を丁寧に読み，貴重な助言をくださった<i>〇〇</i>氏に感謝いたします．</p>
+                                        <p class="sent"><i>〇〇</i>についてご教示くださった<i>〇〇</i>氏に感謝いたします．</p>
+                                        <h5>査読者</h5>
+                                        <p class="sent">有益なご指摘をくださった査読者の方に感謝いたします．</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="book tick" data-from="3" data-to="3"><div class="pop"><h6>辞書</h6>
+                            <ol class="cards c2"><li class="on" data-k="1"><div>\(\Gamma(s)=\int_{0}^{\infty}t^{s-1}e^{-t}\,dt\)</div><b>ガンマ関数</b><small>広義積分と特殊関数</small></li><li data-k="2"><div>\(\Gamma(s+1)=s\,\Gamma(s)\)</div><b>ガンマ関数の関数等式</b><small>広義積分と特殊関数</small></li></ol></div></div>
+                        <div class="book tick" data-from="5" data-to="6"><div class="pop"><h6>辞書</h6>
+                            <ol class="cards c2"><li data-k="1" data-act="5-5"><div>\(X\sim N(\mu,\sigma^{2})\)</div><b>正規分布に従う</b><small>正規分布</small></li><li data-k="2"><div class="small">\(\begin{gathered}f(\mathbf{x})\\=\tfrac{1}{\sqrt{(2\pi)^{k}\det\Sigma}}\exp\bigl(-\tfrac12(\mathbf{x}-\boldsymbol{\mu})^{\top}\Sigma^{-1}(\mathbf{x}-\boldsymbol{\mu})\bigr)\end{gathered}\)</div><b>多変量正規分布</b><small>正規分布</small></li><li data-k="3" data-act="6-6"><div>\(f(x)=\frac{1}{\sqrt{2\pi}\,\sigma}e^{-\frac{(x-\mu)^{2}}{2\sigma^{2}}}\)</div><b>確率密度関数</b><small>正規分布</small></li><li data-k="4"><div>\(E[X]=\mu\)</div><b>期待値</b><small>正規分布</small></li><li data-k="5"><div>\(V[X]=\sigma^{2}\)</div><b>分散</b><small>正規分布</small></li><li data-k="6"><div>\(Z=\frac{X-\mu}{\sigma}\sim N(0,1)\)</div><b>標準化</b><small>正規分布</small></li></ol></div></div>
+                        <span class="cursor" data-from="0" data-to="1" data-path="0:520,200 1:300,360"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 細かい機能 ===== -->
+        
+        <section class="more">
+            <div class="tile hidden wide" id="tile_live">
+                <h3>リアルタイム<wbr>プレビュー</h3>
+                <p>入力した内容が，そのまま隣のプレビューに組まれます．プレビューの表示を編集部分に固定したり，編集部分だけを強調したりできます．</p>
+                <div class="tile__demo" aria-hidden="true" inert>
+                    <div class="card">
+                        <div class="ln" data-n="1"><code>有限群 $G$ の部分群を $H$ とする．</code></div>
+                        <div class="ln" data-n="2"><code>左剰余類 $gH$ の全体を $G/H$ と書く．</code></div>
+                        <div class="ln" data-n="3"><code>どの $gH$ の濃度も $|H|$ に等しい．</code></div>
+                        <div class="ln" data-n="4"><code>したがって $<span class="type">|G|</span><span class="type"> = |G/H|</span><span class="type"> \, |H|</span><i class="caret"></i>$</code></div>
+                    </div>
+                    <div class="view_port"><div class="sheet">
+                        <p>有限群 \(G\) の部分群を \(H\) とする．</p>
+                        <p>左剰余類 \(gH\) の全体を \(G/H\) と書く．</p>
+                        <p>どの \(gH\) の濃度も \(|H|\) に等しい．</p>
+                        <p>したがって <span class="stage"><span>\(|G|\)</span><span>\(|G|=|G/H|\)</span><span>\(|G|=|G/H|\,|H|\)</span></span></p>
+                    </div></div>
+                </div>
+            </div>
+            <div class="tile hidden wide" id="tile_pkg">
+                <h3>パッケージ管理</h3>
+                <p>必要なパッケージは，自動で追加されます．\usepackage を書く必要はありません．</p>
+                <div class="tile__demo" aria-hidden="true" inert>
+                    <div class="stock"><div class="bar fig"><b>可換図式(tikz-cd)</b><i class="fold"></i></div><div class="bar fig"><b>表(longtable)</b><i class="fold"></i></div><div class="bar code"><b>色付きコード(lstlisting)</b><i class="fold"></i></div></div>
+                    <div class="auto"><h4>自動で読み込むパッケージ</h4><ul><li>amsmath</li><li>tikz-cd</li><li>longtable</li><li>listings</li></ul></div>
+                </div>
+            </div>
+            <div class="tile hidden wide" id="tile_pre">
+                <h3>プレアンブルの<wbr>自動読み込み</h3>
+                <p>既存の LaTeX のコードを読み込むと，プレアンブルが自動で設定されます．パッケージ，演算子，コマンド，定理環境を，入れ直す必要はありません．</p>
+                <div class="tile__demo" aria-hidden="true" inert>
+                    <div class="raw">
+                        <code>\documentclass[11pt]{amsart}</code>
+                        <code data-k="0">\usepackage{mathrsfs}</code>
+                        <code data-k="0">\usepackage{tikz-cd}</code>
+                        <code data-k="1">\DeclareMathOperator{\Hom}{Hom}</code>
+                        <code data-k="1">\DeclareMathOperator{\Spec}{Spec}</code>
+                        <code data-k="2">\newcommand{\Q}{\mathbb{Q}}</code>
+                        <code data-k="2">\newcommand{\Z}{\mathbb{Z}}</code>
+                        <code data-k="3">\newtheorem{theorem}{定理}[section]</code>
+                        <code data-k="3">\newtheorem{lemma}[theorem]{補題}</code>
+                    </div>
+                    <div class="set">
+                        <div class="bar gray"><b>プレアンブル</b><u>amsart 11pt 2 op. 2 com. 2 Thm.</u></div>
+                        <div class="pane">
+                            <div class="sw">
+                                <p class="seg" data-k="0 1 2"><span data-k="0">Package</span><span data-k="1">Operator</span><span data-k="2">Command</span><span>Color</span></p>
+                                <p class="seg long" data-k="3"><span class="act">定理環境(amsthm)</span><span>枠付きの環境(newcolorbox)</span></p>
+                            </div>
+                            <div class="sw">
+                                <ul data-k="0"><li><code>mathrsfs</code><s>オプション</s></li><li><code>tikz-cd</code><s>オプション</s></li></ul>
+                                <ul data-k="1"><li><em>Hom</em><code>\Hom</code><code>Hom</code></li><li><em>Spec</em><code>\Spec</code><code>Spec</code></li></ul>
+                                <ul data-k="2"><li><em>\(\mathbb{Q}\)</em><code>\Q</code><code>\mathbb{Q}</code></li><li><em>\(\mathbb{Z}\)</em><code>\Z</code><code>\mathbb{Z}</code></li></ul>
+                                <ul data-k="3"><li><code>theorem</code><u>定理</u></li><li><code>lemma</code><u>補題</u></li></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tile hidden wide" id="tile_paste">
+                <h3>コードの貼り付け</h3>
+                <p>LaTeX のコードを貼り付けると，見出しや定理，図式が，それぞれのブロックになります．</p>
+                <div class="tile__demo" aria-hidden="true" inert>
+                    <div class="raw">
+                        <code data-k="3">\section{部分群}</code>
+                        <code data-k="4">\begin{theorem}</code>
+                        <code data-k="4">  有限群 $G$ の部分群 $H$ の</code>
+                        <code data-k="4">  位数は，$G$ の位数を割り切る．</code>
+                        <code data-k="4">\end{theorem}</code>
+                        <code data-k="5">\begin{tikzcd}</code>
+                        <code data-k="5">  G \arrow[r, "\pi"] &amp; G/H</code>
+                        <code data-k="5">\end{tikzcd}</code>
+                    </div>
+                    <p class="keys"><kbd>コピー</kbd><kbd>貼り付け</kbd></p>
+                    <div class="made">
+                        <div class="card" id="paste_box"><div class="ln act" data-n="1"><code><i class="caret"></i></code></div></div>
+                        <div data-k="3"><div class="bar gray"><b>節(section)</b><strong>部分群</strong><i class="fold"></i></div></div>
+                        <div data-k="4"><div class="bar thm"><b>定理(theorem)</b><i class="fold"></i></div><div class="card thm"><p class="view"><strong>定理 1.1.</strong> <span class="it">有限群 \(G\) の部分群 \(H\) の位数は，\(G\) の位数を割り切る．</span></p></div></div>
+                        <div data-k="5"><div class="bar fig"><b>可換図式(tikz-cd)</b><i class="dots"></i><i class="fold"></i></div><div class="card fig"><p class="view">\(G\xrightarrow{\ \ \pi\ \ }G/H\)</p></div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="tile hidden full" id="tile_list">
+                <h3>参照タブ</h3>
+                <p>番号の付いた定義，定理，数式，図などが，一覧で並びます．種類で絞り込んだり，番号や内容で探したりできます．\ref は，クリックするだけでコピーできます．</p>
+                <div class="tile__demo" aria-hidden="true" inert>
+                    <div class="desk">
+                        <div class="bar thm named"><b>定理(theorem)</b><s>Lagrange の定理</s><s>thm:main</s><i class="fold"></i></div>
+                        <div class="card thm"><p class="view"><strong>定理 2</strong> (Lagrange の定理)<strong>.</strong> <span class="it">有限群 \(G\) の部分群 \(H\) について，次が成り立つ．</span></p><p class="view eq"><i>(1)</i>\(|G|=[G:H]\,|H|\)</p></div>
+                        <div class="bar thm"><b>系(corollary)</b><s>名前</s><s>thm:label</s><i class="fold"></i></div>
+                        <div class="card thm"><p class="view"><strong>系 3.</strong> <span class="it">位数が素数の群は巡回群である．</span></p></div>
+                        <div class="bar gray"><b>証明(proof)</b><s>名前</s><s>thm:label</s><i class="fold"></i></div>
+                        <div class="card gray" id="list_box"><div class="ln act" data-n="1"><code><span class="type">定理\ref{thm:main}</span><span class="type"> と \eqref{eq:order}</span><i class="caret"></i></code></div></div>
+                    </div>
+                    <div class="refs">
+                        <p class="chips"><em class="chip" data-row="0">定義<i>1</i></em><em class="chip" data-row="1">定理<i>1</i></em><em class="chip" data-row="2">数式<i>1</i></em><em class="chip" data-row="3">系<i>1</i></em><em class="chip off">ラベル済</em><b><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></b></p>
+                        <div class="ref def"><b>定義 1</b><div><p>群 \(G\) の部分集合 \(H\) が，同じ演算で群になるとき，\(H\) を部分群という．</p><q><code class="own">def:sub</code><code class="copy">定義\ref{def:sub}</code><code class="copy pale">\ref{def:sub}</code></q></div></div>
+                        <div class="ref thm"><b>定理 2</b><div><p><u>(Lagrange の定理)</u> 有限群 \(G\) の部分群 \(H\) について，次が成り立つ．</p><p>\(|G|=[G:H]\,|H|\)</p><q><code class="own">thm:main</code><code class="copy" id="copy_thm">定理\ref{thm:main}</code><code class="copy pale">\ref{thm:main}</code></q></div></div>
+                        <div class="ref gray"><b>(1)</b><div><p>\(|G|=[G:H]\,|H|\)</p><q><code class="own">eq:order</code><code class="copy" id="copy_eq">\eqref{eq:order}</code></q></div></div>
+                        <div class="ref thm"><b>系 3</b><div><p>位数が素数の群は巡回群である．</p><q><span class="more_label">ラベルを付ける</span></q></div></div>
+                    </div>
+                    <p class="toast mathjax_ignore"><span>定理\ref{thm:main} をコピーしました</span><span>\eqref{eq:order} をコピーしました</span></p>
+                    <span class="cursor"></span>
+                </div>
+            </div>
+            <div class="tile hidden wide" id="tile_ref">
+                <h3>参照一覧</h3>
+                <p>\ref{ と入力すると，定理や数式が一覧に出ます．</p>
+                <div class="tile__demo" aria-hidden="true" inert>
+                    <div class="card"><div class="ln act" data-n="1"><code>\ref{<i class="caret"></i></code></div></div>
+                    <div class="picker"><p><em class="chip">定理<i>1</i></em><em class="chip">数式<i>1</i></em></p><div class="on"><h5>定理1<code><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 11l4.500 4.500 4.500-4.500M4 16v2.500A2 2 0 0 0 6 20.500h12a2 2 0 0 0 2-2V16"/></svg>定理\ref{thm:main}</code></h5><p>有限群 \(G\) の部分群 \(H\) の位数は，\(G\) の位数を割り切る．</p></div></div>
+                </div>
+            </div>
+            <div class="tile hidden wide" id="tile_err">
+                <h3>簡易コンパイルエラーチェック</h3>
+                <p>閉じ忘れなどを一覧で出します．クリックで，その場所に移ります．</p>
+                <div class="tile__demo" aria-hidden="true" inert>
+                    <p class="count">2 Error Found</p>
+                    <ul><li><b>本文</b><b>l.1</b><span>{が閉じられていません．</span><i></i></li><li><b>本文</b><b>l.1</b><span>{が閉じられていません．</span><i></i></li></ul>
+                </div>
+            </div>
+            <div class="tile hidden wide" id="tile_color">
+                <h3>カラーパレット</h3>
+                <p>OS やブラウザに標準のカラーピッカーで，色を選ぶだけ．LaTeX 特有の面倒な<span class="one">「色!割合!色」</span>の形に，自動で変換します．</p>
+                <div class="tile__demo" aria-hidden="true" inert>
+                    <div class="colr"><p><u>名前</u><u>HEX</u></p><p><u>color</u></p><span class="c1"><i class="dot"></i><code>point</code><code class="sw hex"><u>#007AFF</u><u>#FF6633</u><u>#0F766E</u></code></span><b>=</b><span class="c2"><code class="sw"><u>blue!52!cyan</u><u>magenta!20!orange</u><u>cyan!88!orange!49!black</u></code></span></div>
+                    <div class="os"><p><i></i><i></i><i></i>カラー</p><div class="disc"><i></i></div><div class="light"><i></i></div></div>
+                    <div class="mixes sw">
+                        <p><em style="--c: blue">blue</em>!<b>52</b>!<em style="--c: cyan">cyan</em></p>
+                        <p><em style="--c: magenta">magenta</em>!<b>20</b>!<em style="--c: #ff8000">orange</em></p>
+                        <p><em style="--c: cyan">cyan</em>!<b>88</b>!<em style="--c: #ff8000">orange</em>!<b>49</b>!<em style="--c: black">black</em></p>
+                    </div>
+                </div>
+            </div>
+            <div class="tile hidden wide" id="tile_abbr">
+                <h3>略記補助</h3>
+                <p>名前の長い矢印も，見たままの形で入力できます．</p>
+                <div class="tile__demo" aria-hidden="true" inert>
+                    <ul>
+                        <li><code>-&gt;&gt;</code><b>\(\twoheadrightarrow\)</b><code>\twoheadrightarrow</code></li>
+                        <li><code>(-&gt;</code><b>\(\hookrightarrow\)</b><code>\hookrightarrow</code></li>
+                        <li><code>&gt;-&gt;</code><b>\(\rightarrowtail\)</b><code>\rightarrowtail</code></li>
+                        <li><code>&lt;--&gt;</code><b>\(\longleftrightarrow\)</b><code>\longleftrightarrow</code></li>
+                        <li><code>-&gt;-&gt;</code><b>\(\rightrightarrows\)</b><code>\rightrightarrows</code></li>
+                        <li><code>-&gt;&lt;-</code><b>\(\rightleftarrows\)</b><code>\rightleftarrows</code></li>
+                        <li><code>^&gt;</code><b>\(\rightsquigarrow\)</b><code>\rightsquigarrow</code></li>
+                        <li><code>&lt;^&gt;</code><b>\(\leftrightsquigarrow\)</b><code>\leftrightsquigarrow</code></li>
+                        <li><code>@-&gt;</code><b>\(\circlearrowright\)</b><code>\circlearrowright</code></li>
+                        <li><code>o-&gt;</code><b>\(\looparrowright\)</b><code>\looparrowright</code></li>
+                        <li><code>n&lt;=&gt;</code><b>\(\nLeftrightarrow\)</b><code>\nLeftrightarrow</code></li>
+                        <li><code>-{f}-&gt;</code><b>\(\xrightarrow{f}\)</b><code>\xrightarrow{f}</code></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="tile hidden" id="tile_word">
+                <h3>数学用語・<wbr>人名の候補</h3>
+                <p>変換する前のひらがなから，用語や人名を候補に出します．</p>
+                <div class="tile__demo" aria-hidden="true" inert>
+                    <div class="mini"><code>この空間は はうすどるふ</code><div class="wheel four" data-on="1"><ol><li>ハウスドルフ</li><li>Hausdorff</li><li></li><li></li></ol><ol></ol><span class="wheel__name">Hausdorff</span></div></div>
+                </div>
+            </div>
+            <div class="tile hidden" id="tile_swap">
+                <h3>記号の置換</h3>
+                <p>本文の x や，\exp の x はそのままに，数式の中の記号だけを置換します．</p>
+                <div class="tile__demo" aria-hidden="true" inert>
+                    <p class="field"><u>置換前</u><span>x</span><u>置換後</u><span>t</span><b>すべて置換</b></p>
+                    <div class="card"><p class="view">ex. \(\exp(\class{hit}{x}+y)=\exp(\class{hit}{x})\exp(y)\)</p></div>
+                    <i class="down"></i>
+                    <div class="card"><p class="view">ex. \(\exp(\class{hit}{t}+y)=\exp(\class{hit}{t})\exp(y)\)</p></div>
+                </div>
+            </div>
+            <div class="tile hidden" id="tile_page">
+                <h3>レイアウト表示</h3>
+                <p>全体のページ割りを見渡せます．クリックで，その場所に移ります．</p>
+                <div class="tile__demo" aria-hidden="true" inert>
+                    <div class="pages"><i class="p1"></i><i class="p2"></i><i class="p3"></i></div>
+                </div>
+            </div>
+            <div class="tile hidden wide" id="tile_tl">
+                <h3>TeX Live 連携</h3>
+                <p>手元に TeX Live があれば，PDF と同じ紙面をプレビューで確認できます．</p>
+                <div class="tile__demo" aria-hidden="true" inert>
+                    <p class="seg"><span>MathJax</span><span class="on">TeX Live</span></p>
+                    <div class="sheet"><h5>2. 米田の補題</h5><p>関手 \(F\colon\mathcal{C}^{\mathrm{op}}\to\mathbf{Set}\) を<strong>前層</strong>という．</p><p>\(\mathrm{Nat}(h_A,F)\cong F(A)\)</p></div>
+                </div>
+            </div>
+            <div class="tile hidden wide" id="tile_out">
+                <h3>書き出し</h3>
+                <p>.tex と画像を zip で保存できます．Overleaf でも開けます．</p>
+                <div class="tile__demo" aria-hidden="true" inert>
+                    <p class="btns"><b>.tex をコピー</b><b>zip で保存</b><b>Overleaf で開く</b></p>
+                    <ul class="tree"><li class="dir"><svg viewBox="0 0 24 20"><path d="M0 2.6A2.2 2.2 0 0 1 2.2.4h4.3c.8 0 1.2.2 1.8.7l1.1 1h12.4A2.2 2.2 0 0 1 24 4.3v13.1a2.2 2.2 0 0 1-2.2 2.2H2.2A2.2 2.2 0 0 1 0 17.4z"/><path d="M2.4 5.6h19.2"/></svg>paper</li><li class="open"><svg viewBox="0 0 18 23"><path d="M3.4 1.2h7.4l6 6v12.2a2.4 2.4 0 0 1-2.4 2.4H3.4A2.4 2.4 0 0 1 1 19.4V3.6a2.4 2.4 0 0 1 2.4-2.4z"/><path d="M9.4 1.6v5a2 2 0 0 0 2 2h5M5.2 13h7.4M5.2 17h7.4"/></svg>main.tex</li><li><svg viewBox="0 0 18 23"><path d="M3.4 1.2h7.4l6 6v12.2a2.4 2.4 0 0 1-2.4 2.4H3.4A2.4 2.4 0 0 1 1 19.4V3.6a2.4 2.4 0 0 1 2.4-2.4z"/><path d="M9.4 1.6v5a2 2 0 0 0 2 2h5M5.2 13h7.4M5.2 17h7.4"/></svg>example.sty</li><li><svg viewBox="0 0 18 23"><path d="M3.4 1.2h7.4l6 6v12.2a2.4 2.4 0 0 1-2.4 2.4H3.4A2.4 2.4 0 0 1 1 19.4V3.6a2.4 2.4 0 0 1 2.4-2.4z"/><path d="M9.4 1.6v5a2 2 0 0 0 2 2h5M5.2 13h7.4M5.2 17h7.4"/></svg>refs.bib</li></ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ===== BOOTH ===== -->
+        
+        <section class="buy">
+            <a href="https://zundamorphism.booth.pm/items/9492880" class="buy__link hidden" id="ccl_booth">
+                <span class="buy__img"><img src="../source/zmph-type/booth.png" width="1920" height="1080" alt="Zmph-Type"></span>
+                <span class="buy__btn">ご購入はこちらから！<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                <span class="buy__url">zundamorphism.booth.pm</span>
+            </a>
+            <p class="buy__sum"><span class="pro">Pro</span>の付いた機能は，有料版で使えます．</p>
+        </section>
+    </main>
+    
+    <footer>
+        <div id="copyright">
+            <a href="log.html">Copyright &copy 2026 Zundamorphism All rights reserved.</a>
+        </div>
+    </footer>
+</body>
+
+<script src="../js/zmph-type.js"></script>
+
+</html>

@@ -1,98 +1,11 @@
-/* ===== IMPORT CSS ===== */
+@import"root.css";@import"font.css";header{position:sticky;inset:0 0 auto;block-size:100px;margin:0 auto 150px;background:#fff6;z-index:100;-webkit-user-select:none;-webkit-backdrop-filter:blur(20px)}.logo_1,.logo_2,.logo_3{position:absolute;inset:-20px 50px auto;margin-inline:auto;font:36px sfl;opacity:0}.logo_1{color:var(--accent-color);animation:logo_anime_1 .6s ease .3s forwards}.logo_2{color:var(--fg-color);animation:logo_anime_2 .6s ease .3s forwards}.logo_3{color:var(--fg-color);animation:logo_anime_3 .12s ease .78s forwards}@keyframes logo_anime_1{0%{opacity:0;translate:20px 0}80%{opacity:1;translate:-5px 0}to{opacity:1;translate:0 0}}@keyframes logo_anime_2{0%{opacity:0;translate:-20px 0}80%{opacity:1;translate:5px 0}to{opacity:1;translate:0 0}}@keyframes logo_anime_3{0%{opacity:0;scale:0 1}to{opacity:1;scale:1 1}}
 
-@import url("root.css");
-@import url("font.css");
-
-
-/* ===== MAIN PROPERTY ===== */
-
-/* <<< important >>> */
-
-header {
-    position: sticky;
-    inset: 0 0 auto 0;
-    block-size: 100px;
-    margin: 0 auto 150px auto;
-    background: rgb(255 255 255 / 0.4);
-    z-index: 100;
-    
-    -webkit-user-select: none;
-    -webkit-backdrop-filter: blur(20px);
+/* 更新履歴：「:」で揃え，折り返しは「:」の右（内容の先頭）に揃える．等幅フォント前提で 1文字 = 1ch */
+main .welcome p:nth-of-type(n+2){
+    padding-inline-start:29ch; /* "ver.1.0 beta 1 (07/10/2026): " の文字数 */
+    text-indent:-29ch;
 }
-
-/* <<< design >>> */
-
-.logo_1, .logo_2, .logo_3 {
-    position: absolute;
-    inset: -20px 50px auto 50px;
-    margin-inline: auto;
-    
-    font: 36px "sfl";
-    
-    opacity: 0;
+/* 「beta n」がない行 */
+main .welcome p:nth-of-type(5){
+    text-indent:-22ch; /* "ver.3.0 (12/30/2026): " の文字数 */
 }
-
-.logo_1 {
-    color: var(--accent-color);
-    
-    animation: logo_anime_1 0.6s ease 0.3s forwards;
-}
-
-.logo_2 {
-    color: var(--fg-color);
-    
-    animation: logo_anime_2 0.6s ease 0.3s forwards;
-}
-
-.logo_3 {
-    color: var(--fg-color);
-    
-    animation: logo_anime_3 0.12s ease 0.78s forwards;
-}
-
-
-/* <<< animation >>> */
-
-@keyframes logo_anime_1 {
-    0% {
-        opacity: 0;
-        translate: 20px 0;
-    }
-    80% {
-        opacity: 1;
-        translate: -5px 0;
-    }
-    100% {
-        opacity: 1;
-        translate: 0 0;
-    }
-}
-
-@keyframes logo_anime_2 {
-    0% {
-        opacity: 0;
-        translate: -20px 0;
-    }
-    80% {
-        opacity: 1;
-        translate: 5px 0;
-    }
-    100% {
-        opacity: 1;
-        translate: 0 0;
-    }
-}
-
-@keyframes logo_anime_3 {
-    from {
-        opacity: 0;
-        scale: 0 1;
-    }
-    to {
-        opacity: 1;
-        scale: 1 1;
-    }
-}
-
-
-/* Copyright (c) 2026 Zundamorphism ver.1.0 beta */
