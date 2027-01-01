@@ -30,20 +30,22 @@
 <body>
     <header>
         <a href="../index.html" aria-label="Zundamorphism">
-            <div class="logo_1">
-                \[
-                    {\mathbb{Z}\textbf{unda}}{\textbf{m}\boldsymbol{\phi}}\phantom{\textbf{rphism}}\vphantom{\overrightarrow{\vphantom{Z}}}
-                \]
-            </div>
-            <div class="logo_2">
-                \[
-                    \phantom{{\mathbb{Z}\textbf{unda}}{\textbf{m}\boldsymbol{\phi}}}\textbf{rphism}\vphantom{\overrightarrow{\vphantom{Z}}}
-                \]
-            </div>
-            <div class="logo_3">
-                \[
-                    \phantom{\mathbb{Z}\textbf{unda}}\overrightarrow{\phantom{{\textbf{m}\boldsymbol{\phi}}\textbf{rphism}}}
-                \]
+            <!-- js/logo.js が，クラスを loading（フォントを待っている間）から intro（アニメーション）に付け替える -->
+            <div class="logo loading">
+                <div class="logo__text">
+                    <span class="logo__letters logo__ring">ℤ</span>
+                    <span class="logo__letters logo__green">unda</span>
+                    <span class="logo__under-arrow">
+                        <span class="logo__letters logo__green">m𝝓</span>
+                        <span class="logo__letters">rphism</span>
+                        <svg class="logo__arrow" aria-hidden="true">
+                            <line x1="0" y1="50%" x2="100%" y2="50%" stroke="currentColor" stroke-width="0.04em" stroke-linecap="round"/>
+                            <svg x="100%" y="50%" width="1em" height="1em" viewBox="0 0 1000 1000" overflow="visible">
+                                <path fill="currentColor" d="M60 0C60 -6 56 -11 51 -13C-6 -32 -50 -72 -86 -117C-114 -153 -135 -197 -144 -244C-146 -253 -154 -260 -164 -260C-175 -260 -184 -251 -184 -240C-184 -239 -183 -237 -183 -236C-173 -183 -150 -134 -117 -92C-95 -64 -69 -40 -39 -20L-39 20C-69 40 -95 64 -117 92C-150 134 -173 183 -183 236C-183 237 -184 239 -184 240C-184 251 -175 260 -164 260C-154 260 -146 253 -144 244C-135 197 -114 153 -86 117C-50 72 -6 32 51 13C56 11 60 6 60 0Z"/>
+                            </svg>
+                        </svg>
+                    </span>
+                </div>
             </div>
         </a>
     </header>
@@ -669,6 +671,9 @@
         </div>
     </footer>
     
+    <script src="../js/logo.js"></script>
+    <script src="../js/letters.js"></script>
+    <script src="../js/copyright.js"></script>
     <script src="../js/zmph-type.js"></script>
 </body>
 
